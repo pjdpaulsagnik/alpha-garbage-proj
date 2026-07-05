@@ -1,0 +1,75 @@
+{
+  "expo": {
+    "name": "Clean Bharat",
+    "slug": "clean-bharat",
+    "version": "1.0.0",
+    "scheme": "clean-bharat",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#FFFFFF"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Clean Bharat needs camera access to photograph garbage dumping locations for municipal cleanup.",
+        "NSLocationWhenInUseUsageDescription": "Clean Bharat needs your location to pin the exact garbage dumping spot on the map for municipal teams."
+      },
+      "splash": {
+        "backgroundColor": "#FFFFFF"
+      }
+    },
+    "android": {
+      "package": "com.cleanbharat.app",
+      "versionCode": 1,
+      "softwareKeyboardLayoutMode": "resize",
+      "permissions": [
+        "CAMERA",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#1A237E"
+      },
+      "splash": {
+        "backgroundColor": "#FFFFFF"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/icon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FFFFFF"
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Clean Bharat needs camera access to photograph garbage dumping locations.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Clean Bharat needs your location to report the exact garbage dumping spot."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "ad58a353-0e19-467f-8643-67639685305d"
+      }
+    }
+  }
+}
