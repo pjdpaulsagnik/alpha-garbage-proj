@@ -1,8 +1,0 @@
-
-Expo Go (SDK 56):
-  npm run start:android
-  Open Expo Go app on your Android device
-
-If error persists: update Expo Go from Play Store, then npm start -- --clear
-
-Release APK: npm run android:release

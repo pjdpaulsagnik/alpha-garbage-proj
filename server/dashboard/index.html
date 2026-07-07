@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clean Bharat — Ops Dashboard</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <header>
+        <h1>Clean Bharat</h1>
+        <p class="subtitle">Garbage hotspot ops</p>
+      </header>
+
+      <nav id="tabs">
+        <button class="tab active" data-tab="pending">Pending</button>
+        <button class="tab" data-tab="cleaned">Cleaned</button>
+        <button class="tab" data-tab="analytics">Analytics</button>
+      </nav>
+
+      <section id="panel-pending" class="panel active">
+        <div id="pending-list" class="report-list"></div>
+      </section>
+
+      <section id="panel-cleaned" class="panel">
+        <div id="cleaned-list" class="report-list"></div>
+      </section>
+
+      <section id="panel-analytics" class="panel">
+        <div id="analytics-summary" class="stat-row"></div>
+        <h3>Top hotspots</h3>
+        <div id="hotspot-list" class="report-list"></div>
+        <h3>Last 14 days</h3>
+        <div id="trend-chart" class="trend-chart"></div>
+      </section>
+    </aside>
+
+    <main id="map"></main>
+  </div>
+
+  <div id="report-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <button id="modal-close" class="modal-close">&times;</button>
+      <img id="modal-photo" alt="report photo" />
+      <div class="modal-body">
+        <dl>
+          <dt>Coordinates</dt>
+          <dd id="modal-coords"></dd>
+          <dt>Reported at</dt>
+          <dd id="modal-time"></dd>
+          <dt>Status</dt>
+          <dd id="modal-status"></dd>
+        </dl>
+        <label for="modal-worker">Assign worker</label>
+        <div class="worker-row">
+          <select id="modal-worker"></select>
+          <button id="modal-assign-btn">Assign</button>
+        </div>
+        <button id="modal-cleaned-btn" class="primary">Mark Cleaned</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

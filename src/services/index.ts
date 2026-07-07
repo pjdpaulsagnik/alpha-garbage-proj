@@ -8,3 +8,4 @@ export {
   type PermissionStatus,
 } from './permissionService';
 export * from './imageStorageService';
+export * from './syncService';

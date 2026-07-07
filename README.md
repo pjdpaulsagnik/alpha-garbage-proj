@@ -15,6 +15,19 @@ npm install
 npx expo start
 ```
 
+### One-shot: backend + app, ready to scan
+
+```bash
+./scripts/dev.sh   # or: npm run dev:qr
+```
+
+This detects your Mac's LAN IP, starts the backend with `docker compose`,
+waits for it to be healthy, writes `EXPO_PUBLIC_API_BASE_URL` into `.env`
+pointing at that IP, then runs `npx expo start`. Scan the printed QR code
+with Expo Go on a phone on the **same Wi-Fi** and reports will sync to the
+backend automatically. Requires Docker Desktop running; if it can't detect
+your IP, re-run with `DEV_LAN_IP=<your-ip> ./scripts/dev.sh`.
+
 Android:
 
 ```bash
@@ -75,4 +88,9 @@ drizzle/
 
 ## Offline Scope
 
-No authentication, backend, API calls, or cloud sync in this MVP. All reports stay on-device with `synced: false`.
+Reports are always saved locally first (offline-first). If a backend is
+configured (`EXPO_PUBLIC_API_BASE_URL`, see `.env.example`), the app also
+tries to upload each report in the background and marks it `synced: true` on
+success; unsynced reports can be retried from the "All Reports" screen. See
+`server/README.md` for the backend (Node.js + MongoDB + Docker), which also
+serves an ops dashboard with a live heatmap of report hotspots.

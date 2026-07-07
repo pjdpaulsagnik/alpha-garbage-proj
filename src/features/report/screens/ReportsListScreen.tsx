@@ -12,6 +12,7 @@ import { ReportDetailModal } from '@/features/report/components/ReportDetailModa
 import { ReportListCard } from '@/features/report/components/ReportListCard';
 import { useReportsList } from '@/features/report/hooks/useReportsList';
 import type { GarbageReport } from '@/features/report/models/garbageReport';
+import { syncAllUnsyncedReports } from '@/services/syncService';
 import { colors, spacing, typography } from '@/theme/theme';
 
 type Props = {
@@ -22,6 +23,7 @@ export function ReportsListScreen({ onBack }: Props) {
   const insets = useSafeAreaInsets();
   const { reports, loading, error, syncReports } = useReportsList();
   const [selectedReport, setSelectedReport] = useState<GarbageReport | null>(null);
+  const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
     void syncReports();
@@ -30,6 +32,18 @@ export function ReportsListScreen({ onBack }: Props) {
   const handleRefresh = useCallback(() => {
     void syncReports();
   }, [syncReports]);
+
+  const handleUploadToServer = useCallback(async () => {
+    setUploading(true);
+    try {
+      await syncAllUnsyncedReports();
+    } finally {
+      setUploading(false);
+      void syncReports();
+    }
+  }, [syncReports]);
+
+  const unsyncedCount = reports.filter((r) => !r.synced).length;
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
@@ -41,6 +55,11 @@ export function ReportsListScreen({ onBack }: Props) {
             {loading ? 'Syncing local database…' : `${reports.length} record${reports.length === 1 ? '' : 's'}`}
           </Text>
         </View>
+        <IconButton
+          icon="cloud-upload"
+          disabled={uploading || unsyncedCount === 0}
+          onPress={handleUploadToServer}
+        />
       </View>
 
       {loading && reports.length === 0 ? (

@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "main": "index.ts",
   "dependencies": {
+    "@expo/vector-icons": "^15.0.2",
     "@hookform/resolvers": "^5.2.2",
     "babel-plugin-inline-import": "^3.0.0",
     "babel-preset-expo": "~56.0.0",
@@ -39,6 +40,7 @@
   "scripts": {
     "prestart": "node scripts/prepare-android.js",
     "start": "expo start --go",
+    "dev:qr": "bash scripts/dev.sh",
     "start:android": "node scripts/prepare-android.js && expo start --go --android",
     "start:device": "node scripts/prepare-android.js && expo start --go --android",
     "start:tunnel": "expo start --go --tunnel",

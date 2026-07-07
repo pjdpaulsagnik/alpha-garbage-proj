@@ -3,6 +3,7 @@ import { getReportRepository } from '@/features/report/hooks/useReportRepository
 import type { GarbageReport } from '@/features/report/models/garbageReport';
 import { getCurrentCoordinates } from '@/services/locationService';
 import { saveReportImage } from '@/services/imageStorageService';
+import { syncReport } from '@/services/syncService';
 import { useReportStore } from '@/store/reportStore';
 
 export function useSubmitReport() {
@@ -34,6 +35,7 @@ export function useSubmitReport() {
 
         console.log('[Clean Bharat] Report saved:', JSON.stringify(report, null, 2));
         setLastReport(report);
+        void syncReport(report);
         return report;
       } catch (err) {
         const message = err instanceof Error ? err.message : 'Failed to save report.';
