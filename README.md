@@ -1,4 +1,4 @@
-# Clean Bharat
+# AirSeen — Citizen App
 
 Offline-first citizen garbage reporting MVP built with Expo SDK 56 for Android.
 

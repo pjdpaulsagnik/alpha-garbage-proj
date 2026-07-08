@@ -23,7 +23,7 @@ export function SuccessScreen({ reportId, onDone }: Props) {
 
   useEffect(() => {
     if (report) {
-      console.log('[Clean Bharat] Success screen report:', JSON.stringify(report, null, 2));
+      console.log('[AirSeen] Success screen report:', JSON.stringify(report, null, 2));
       return;
     }
 
@@ -35,7 +35,7 @@ export function SuccessScreen({ reportId, onDone }: Props) {
     void (async () => {
       const found = await getReportRepository().getReportById(reportId);
       if (found) {
-        console.log('[Clean Bharat] Success screen report:', JSON.stringify(found, null, 2));
+        console.log('[AirSeen] Success screen report:', JSON.stringify(found, null, 2));
       }
       setReport(found);
       setLoading(false);
@@ -72,13 +72,26 @@ export function SuccessScreen({ reportId, onDone }: Props) {
       <View style={styles.successBadge}>
         <Text style={styles.successIcon}>✓</Text>
       </View>
-      <Text style={styles.title}>Report Saved Successfully</Text>
+      <Text style={styles.title}>Report Submitted</Text>
+
+      <View style={styles.trackingCard}>
+        <Text style={styles.trackingLabel}>Tracking ID</Text>
+        <Text style={styles.trackingValue}>{report.trackingId ?? report.id.slice(0, 8).toUpperCase()}</Text>
+        <Text style={styles.trackingHint}>Use this ID to follow your report in My Reports.</Text>
+      </View>
 
       <View style={styles.card}>
-        <ReportDetailRow label="Image Path" value={report.imagePath} />
+        <ReportDetailRow label="Category" value={report.category} />
+        {report.aiCategory ? (
+          <ReportDetailRow
+            label="AI Classification"
+            value={`${report.aiCategory} (${Math.round((report.aiConfidence ?? 0) * 100)}% confident)`}
+          />
+        ) : null}
+        {report.description ? <ReportDetailRow label="Description" value={report.description} /> : null}
         <ReportDetailRow label="Latitude" value={String(report.latitude)} />
         <ReportDetailRow label="Longitude" value={String(report.longitude)} />
-        <ReportDetailRow label="Timestamp" value={report.timestamp} />
+        <ReportDetailRow label="Timestamp" value={new Date(report.timestamp).toLocaleString()} />
         <ReportDetailRow label="Sync Status" value={report.synced ? 'Synced' : 'Pending (Offline)'} />
       </View>
 
@@ -123,6 +136,27 @@ const styles = StyleSheet.create({
     ...typography.title,
     textAlign: 'center',
     color: colors.primary,
+  },
+  trackingCard: {
+    backgroundColor: '#E8EAF6',
+    borderRadius: 16,
+    padding: spacing.lg,
+    alignItems: 'center',
+    gap: 4,
+  },
+  trackingLabel: {
+    ...typography.label,
+  },
+  trackingValue: {
+    fontSize: 26,
+    fontWeight: '800',
+    color: colors.primary,
+    letterSpacing: 1.5,
+  },
+  trackingHint: {
+    fontSize: 12,
+    color: colors.textMuted,
+    textAlign: 'center',
   },
   card: {
     backgroundColor: colors.offWhite,

@@ -4,26 +4,28 @@ import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import { IconButton, Text } from 'react-native-paper';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { PermissionDeniedCard } from '@/features/report/components/PermissionDeniedCard';
-import { useSubmitReport } from '@/features/report/hooks/useSubmitReport';
 import { colors, spacing } from '@/theme/theme';
 
 type Props = {
   onCancel: () => void;
-  onSuccess: (reportId: string) => void;
+  onPhotoCaptured: (photoUri: string) => void;
 };
 
-export function CaptureScreen({ onCancel, onSuccess }: Props) {
+export function CaptureScreen({ onCancel, onPhotoCaptured }: Props) {
   const insets = useSafeAreaInsets();
   const cameraRef = useRef<CameraView>(null);
   const [permission, requestPermission] = useCameraPermissions();
   const [cameraReady, setCameraReady] = useState(false);
-  const { submitReport, submitting, error } = useSubmitReport();
+  const [capturing, setCapturing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleCapture = useCallback(async () => {
-    if (!cameraRef.current || !cameraReady || submitting) {
+    if (!cameraRef.current || !cameraReady || capturing) {
       return;
     }
 
+    setCapturing(true);
+    setError(null);
     try {
       const photo = await cameraRef.current.takePictureAsync({
         quality: 0.7,
@@ -34,12 +36,14 @@ export function CaptureScreen({ onCancel, onSuccess }: Props) {
         return;
       }
 
-      const report = await submitReport(photo.uri);
-      onSuccess(report.id);
+      onPhotoCaptured(photo.uri);
     } catch (captureError) {
       console.error('[CaptureScreen] capture failed', captureError);
+      setError('Could not capture photo. Please try again.');
+    } finally {
+      setCapturing(false);
     }
-  }, [cameraReady, onSuccess, submitReport, submitting]);
+  }, [cameraReady, capturing, onPhotoCaptured]);
 
   if (!permission) {
     return (
@@ -69,7 +73,7 @@ export function CaptureScreen({ onCancel, onSuccess }: Props) {
 
       <View style={[styles.topBar, { paddingTop: insets.top + spacing.sm }]}>
         <IconButton icon="close" iconColor={colors.white} onPress={onCancel} />
-        <Text style={styles.hint}>Point camera at garbage dump</Text>
+        <Text style={styles.hint}>Point camera at the pollution source</Text>
       </View>
 
       <View style={[styles.bottomBar, { paddingBottom: insets.bottom + spacing.lg }]}>
@@ -78,14 +82,14 @@ export function CaptureScreen({ onCancel, onSuccess }: Props) {
           accessibilityRole="button"
           accessibilityLabel="Capture photo"
           onPress={handleCapture}
-          disabled={!cameraReady || submitting}
+          disabled={!cameraReady || capturing}
           style={({ pressed }) => [
             styles.shutterOuter,
             pressed && styles.shutterPressed,
-            (!cameraReady || submitting) && styles.shutterDisabled,
+            (!cameraReady || capturing) && styles.shutterDisabled,
           ]}
         >
-          {submitting ? (
+          {capturing ? (
             <ActivityIndicator color={colors.primary} />
           ) : (
             <View style={styles.shutterInner} />

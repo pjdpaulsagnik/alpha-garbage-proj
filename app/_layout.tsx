@@ -50,6 +50,7 @@ export default function RootLayout() {
               <Stack screenOptions={{ headerShown: false, animation: 'fade' }}>
                 <Stack.Screen name="index" />
                 <Stack.Screen name="capture" options={{ animation: 'slide_from_bottom' }} />
+                <Stack.Screen name="review" />
                 <Stack.Screen name="success" />
                 <Stack.Screen name="reports" />
               </Stack>

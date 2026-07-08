@@ -1,4 +1,4 @@
-# Clean Bharat — Backend
+# AirSeen — Backend
 
 Node.js/Express API backed by MongoDB. Stores each garbage report with a
 GeoJSON point (`2dsphere` index), so hotspot/heatmap queries are done natively

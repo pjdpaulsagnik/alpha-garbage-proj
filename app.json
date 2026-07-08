@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Clean Bharat",
+    "name": "AirSeen",
     "slug": "clean-bharat",
     "version": "1.0.0",
     "scheme": "clean-bharat",
@@ -13,8 +13,8 @@
     "ios": {
       "supportsTablet": true,
       "infoPlist": {
-        "NSCameraUsageDescription": "Clean Bharat needs camera access to photograph garbage dumping locations for municipal cleanup.",
-        "NSLocationWhenInUseUsageDescription": "Clean Bharat needs your location to pin the exact garbage dumping spot on the map for municipal teams."
+        "NSCameraUsageDescription": "AirSeen needs camera access to photograph garbage dumping locations for municipal cleanup.",
+        "NSLocationWhenInUseUsageDescription": "AirSeen needs your location to pin the exact garbage dumping spot on the map for municipal teams."
       },
       "splash": {
         "backgroundColor": "#FFFFFF"
@@ -52,14 +52,14 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Clean Bharat needs camera access to photograph garbage dumping locations.",
+          "cameraPermission": "AirSeen needs camera access to photograph garbage dumping locations.",
           "recordAudioAndroid": false
         }
       ],
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Clean Bharat needs your location to report the exact garbage dumping spot."
+          "locationWhenInUsePermission": "AirSeen needs your location to report the exact garbage dumping spot."
         }
       ]
     ],

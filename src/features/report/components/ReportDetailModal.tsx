@@ -28,11 +28,24 @@ export function ReportDetailModal({ visible, report, onDismiss }: Props) {
           <Image source={{ uri: report.imagePath }} style={styles.image} resizeMode="cover" />
 
           <View style={styles.card}>
-            <ReportDetailRow label="Report ID" value={report.id} />
-            <ReportDetailRow label="Image Path" value={report.imagePath} />
+            <ReportDetailRow label="Tracking ID" value={report.trackingId ?? report.id} />
+            <ReportDetailRow label="Status" value={report.status.replace('_', ' ')} />
+            <ReportDetailRow label="Category" value={report.category} />
+            {report.aiCategory ? (
+              <ReportDetailRow
+                label="AI Classification"
+                value={`${report.aiCategory} (${Math.round((report.aiConfidence ?? 0) * 100)}%)`}
+              />
+            ) : null}
+            {report.description ? (
+              <ReportDetailRow label="Description" value={report.description} />
+            ) : null}
+            {report.impactMessage ? (
+              <ReportDetailRow label="Impact" value={report.impactMessage} />
+            ) : null}
             <ReportDetailRow label="Latitude" value={String(report.latitude)} />
             <ReportDetailRow label="Longitude" value={String(report.longitude)} />
-            <ReportDetailRow label="Timestamp" value={report.timestamp} />
+            <ReportDetailRow label="Timestamp" value={new Date(report.timestamp).toLocaleString()} />
             <ReportDetailRow
               label="Sync Status"
               value={report.synced ? 'Synced' : 'Pending (Offline)'}

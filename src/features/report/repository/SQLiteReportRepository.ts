@@ -13,10 +13,18 @@ import { createUuid } from '@/utils/uuid';
 function mapRow(row: typeof garbageReportsTable.$inferSelect): GarbageReport {
   return {
     id: row.id,
+    trackingId: row.trackingId,
     imagePath: row.imagePath,
     latitude: row.latitude,
     longitude: row.longitude,
     timestamp: row.timestamp,
+    category: row.category as GarbageReport['category'],
+    description: row.description,
+    status: row.status as GarbageReport['status'],
+    aiCategory: row.aiCategory,
+    aiConfidence: row.aiConfidence,
+    aiSeverity: row.aiSeverity,
+    impactMessage: row.impactMessage,
     synced: row.synced,
   };
 }
@@ -25,12 +33,23 @@ export class SQLiteReportRepository implements ReportRepository {
   private db = getDatabase();
 
   async createReport(input: CreateGarbageReportInput): Promise<GarbageReport> {
+    const id = input.id ?? createUuid();
     const report: GarbageReport = {
-      id: input.id ?? createUuid(),
+      id,
+      trackingId:
+        input.trackingId ??
+        `RPT-${new Date().getFullYear()}-${id.replace(/-/g, '').slice(0, 4).toUpperCase()}`,
       imagePath: input.imagePath,
       latitude: input.latitude,
       longitude: input.longitude,
       timestamp: input.timestamp,
+      category: input.category,
+      description: input.description,
+      status: input.status ?? 'pending',
+      aiCategory: input.aiCategory,
+      aiConfidence: input.aiConfidence,
+      aiSeverity: input.aiSeverity,
+      impactMessage: input.impactMessage ?? null,
       synced: input.synced ?? false,
     };
 

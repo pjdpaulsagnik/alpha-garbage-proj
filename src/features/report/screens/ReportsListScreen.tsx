@@ -12,7 +12,7 @@ import { ReportDetailModal } from '@/features/report/components/ReportDetailModa
 import { ReportListCard } from '@/features/report/components/ReportListCard';
 import { useReportsList } from '@/features/report/hooks/useReportsList';
 import type { GarbageReport } from '@/features/report/models/garbageReport';
-import { syncAllUnsyncedReports } from '@/services/syncService';
+import { refreshReportStatuses, syncAllUnsyncedReports } from '@/services/syncService';
 import { colors, spacing, typography } from '@/theme/theme';
 
 type Props = {
@@ -26,11 +26,19 @@ export function ReportsListScreen({ onBack }: Props) {
   const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
-    void syncReports();
+    void (async () => {
+      await syncReports();
+      // pull officer-side status changes (feedback loop), then re-render
+      const updated = await refreshReportStatuses();
+      if (updated > 0) await syncReports();
+    })();
   }, [syncReports]);
 
   const handleRefresh = useCallback(() => {
-    void syncReports();
+    void (async () => {
+      await refreshReportStatuses();
+      await syncReports();
+    })();
   }, [syncReports]);
 
   const handleUploadToServer = useCallback(async () => {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Clean Bharat — Ops Dashboard</title>
+  <title>AirSeen — Municipal Command Center</title>
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -11,22 +11,64 @@
   <div id="app">
     <aside id="sidebar">
       <header>
-        <h1>Clean Bharat</h1>
-        <p class="subtitle">Garbage hotspot ops</p>
+        <div class="header-row">
+          <div>
+            <h1>AirSeen</h1>
+            <p class="subtitle">Detect → Decide → Deploy</p>
+          </div>
+          <button id="daily-report-btn" title="Generate daily summary">Generate Report</button>
+        </div>
+
+        <!-- Feature 6: city health score -->
+        <div id="health-widget" class="health-widget">
+          <div class="health-main">
+            <div class="health-score" id="city-health-score">—</div>
+            <div>
+              <div class="health-label">City Health Score</div>
+              <div class="health-trend" id="city-health-trend"></div>
+            </div>
+          </div>
+          <div class="health-history" id="health-history"></div>
+        </div>
+        <div id="ward-cards" class="ward-cards"></div>
       </header>
 
       <nav id="tabs">
-        <button class="tab active" data-tab="pending">Pending</button>
-        <button class="tab" data-tab="cleaned">Cleaned</button>
+        <button class="tab active" data-tab="priority">Priority</button>
+        <button class="tab" data-tab="reports">All Reports</button>
         <button class="tab" data-tab="analytics">Analytics</button>
       </nav>
 
-      <section id="panel-pending" class="panel active">
-        <div id="pending-list" class="report-list"></div>
+      <!-- Feature 4: AI priority ranking -->
+      <section id="panel-priority" class="panel active">
+        <div id="priority-list" class="report-list"></div>
       </section>
 
-      <section id="panel-cleaned" class="panel">
-        <div id="cleaned-list" class="report-list"></div>
+      <!-- Feature 5: filterable report list -->
+      <section id="panel-reports" class="panel">
+        <div class="filters">
+          <select id="filter-status">
+            <option value="all">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="in_progress">In Progress</option>
+            <option value="resolved">Resolved</option>
+          </select>
+          <select id="filter-ward"><option value="all">All wards</option></select>
+          <select id="filter-category">
+            <option value="all">All categories</option>
+            <option>Smoke</option>
+            <option>Garbage Burning</option>
+            <option>Industrial Emission</option>
+            <option>Dust</option>
+            <option>Vehicle Emission</option>
+            <option>Other</option>
+          </select>
+          <div class="filter-dates">
+            <input type="date" id="filter-from" title="From date" />
+            <input type="date" id="filter-to" title="To date" />
+          </div>
+        </div>
+        <div id="reports-list" class="report-list"></div>
       </section>
 
       <section id="panel-analytics" class="panel">
@@ -46,20 +88,47 @@
       <button id="modal-close" class="modal-close">&times;</button>
       <img id="modal-photo" alt="report photo" />
       <div class="modal-body">
+        <div class="modal-title-row">
+          <span id="modal-category" class="badge category"></span>
+          <span id="modal-ai-badge" class="badge ai" title=""></span>
+          <span id="modal-risk" class="badge risk"></span>
+        </div>
+        <p id="modal-description" class="modal-description"></p>
+
         <dl>
+          <dt>Tracking ID</dt>
+          <dd id="modal-tracking"></dd>
+          <dt>Ward</dt>
+          <dd id="modal-ward"></dd>
           <dt>Coordinates</dt>
           <dd id="modal-coords"></dd>
           <dt>Reported at</dt>
           <dd id="modal-time"></dd>
           <dt>Status</dt>
           <dd id="modal-status"></dd>
+          <dt>If delayed</dt>
+          <dd id="modal-delay-impact" class="delay-impact"></dd>
+          <dt>Est. resolution</dt>
+          <dd id="modal-est-resolution"></dd>
         </dl>
-        <label for="modal-worker">Assign worker</label>
+
+        <!-- Feature 3: explainable risk score breakdown -->
+        <details id="risk-breakdown" class="risk-breakdown">
+          <summary>Why this score? <span id="breakdown-total"></span></summary>
+          <div id="breakdown-bars"></div>
+          <div id="breakdown-context" class="breakdown-context"></div>
+        </details>
+
+        <!-- Feature 7: action timeline -->
+        <div class="timeline" id="modal-timeline"></div>
+
+        <label for="modal-worker">Assign team</label>
         <div class="worker-row">
           <select id="modal-worker"></select>
           <button id="modal-assign-btn">Assign</button>
         </div>
-        <button id="modal-cleaned-btn" class="primary">Mark Cleaned</button>
+        <button id="modal-cleaned-btn" class="primary">Mark Resolved</button>
+        <div id="modal-impact-note" class="impact-note hidden"></div>
       </div>
     </div>
   </div>

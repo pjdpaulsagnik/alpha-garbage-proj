@@ -1,3 +1,23 @@
+:root {
+  --color-primary: #1A237E;
+  --color-primary-dark: #0D1642;
+  --color-accent: #2E7D32;
+  --color-accent-hover: #256428;
+  --color-bg: #FAFAFA;
+  --color-surface: #FFFFFF;
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #5C5C5C;
+  --risk-green: #4caf50;
+  --risk-yellow: #f5c542;
+  --risk-orange: #f4762c;
+  --risk-red: #d5303e;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -5,7 +25,7 @@
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color: #1a1a1a;
+  color: var(--color-text-primary);
 }
 
 #app {
@@ -16,7 +36,7 @@ body {
 #sidebar {
   width: 380px;
   min-width: 380px;
-  background: #0f2b1f;
+  background: var(--color-primary-dark);
   color: #eef;
   display: flex;
   flex-direction: column;
@@ -58,7 +78,7 @@ body {
 
 .tab.active {
   color: #fff;
-  border-bottom-color: #4caf50;
+  border-bottom-color: var(--color-accent);
 }
 
 .panel {
@@ -81,7 +101,7 @@ body {
   display: flex;
   gap: 10px;
   background: rgba(255, 255, 255, 0.06);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   padding: 8px;
   cursor: pointer;
   align-items: center;
@@ -95,7 +115,7 @@ body {
   width: 48px;
   height: 48px;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   flex-shrink: 0;
   background: #333;
 }
@@ -114,7 +134,7 @@ body {
 .stat {
   flex: 1;
   background: rgba(255, 255, 255, 0.06);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   padding: 10px;
   text-align: center;
 }
@@ -139,7 +159,7 @@ body {
 
 .trend-bar {
   flex: 1;
-  background: #4caf50;
+  background: var(--color-accent);
   border-radius: 2px 2px 0 0;
   min-height: 2px;
 }
@@ -165,7 +185,7 @@ body {
 .modal {
   background: #fff;
   width: 360px;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   overflow: hidden;
   position: relative;
 }
@@ -220,17 +240,17 @@ body {
 
 button.primary {
   width: 100%;
-  background: #2e7d32;
+  background: var(--color-accent);
   color: #fff;
   border: none;
   padding: 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   font-size: 14px;
 }
 
 button.primary:hover {
-  background: #256428;
+  background: var(--color-accent-hover);
 }
 
 #modal-assign-btn {
@@ -238,6 +258,388 @@ button.primary:hover {
   color: #fff;
   border: none;
   padding: 8px 12px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
+}
+
+/* ---------- AirSeen additions ---------- */
+
+.hidden {
+  display: none !important;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+#daily-report-btn {
+  background: #f5c542;
+  color: #1a1a1a;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#daily-report-btn:hover {
+  background: #ffd76a;
+}
+
+/* City health widget */
+.health-widget {
+  margin-top: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+.health-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.health-score {
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.health-label {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.health-trend {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.health-trend.improving { color: var(--risk-green); }
+.health-trend.declining { color: #ff7961; }
+.health-trend.stable { color: #f5c542; }
+
+.health-history {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 34px;
+  margin-top: 10px;
+}
+
+.spark-bar {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 1px;
+  min-height: 2px;
+}
+
+/* Ward mini-cards */
+.ward-cards {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin-top: 10px;
+  padding-bottom: 4px;
+}
+
+.ward-card {
+  min-width: 62px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: var(--radius-sm);
+  padding: 6px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.ward-card:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.ward-score {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.ward-name {
+  font-size: 10px;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.filters select,
+.filters input {
+  background: rgba(255, 255, 255, 0.1);
+  color: #eef;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-sm);
+  padding: 5px 6px;
+  font-size: 12px;
+}
+
+.filters option {
+  color: #1a1a1a;
+}
+
+.filter-dates {
+  display: flex;
+  gap: 6px;
+}
+
+/* Priority cards */
+.priority-card {
+  position: relative;
+  align-items: flex-start;
+  flex-direction: row;
+}
+
+.rank-badge {
+  min-width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.top-priority {
+  border: 1px solid #f5c542;
+  box-shadow: 0 0 10px rgba(245, 197, 66, 0.35);
+  padding-top: 18px;
+}
+
+.top-flag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #f5c542;
+  color: #1a1a1a;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm) 0 var(--radius-sm) 0;
+}
+
+.report-card.selected {
+  outline: 2px solid var(--color-accent);
+}
+
+.card-line1 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: 1px 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.delay-line {
+  color: #ffb74d;
+  font-size: 11px;
+}
+
+.empty {
+  opacity: 0.6;
+  font-size: 13px;
+  text-align: center;
+  padding: 24px 8px;
+}
+
+/* Modal badges */
+.modal-title-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.badge {
+  border-radius: var(--radius-md);
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge.category {
+  background: #e8f0e9;
+  color: #1b5e20;
+}
+
+.badge.ai {
+  background: #ede7f6;
+  color: #4527a0;
+}
+
+.badge.risk {
+  color: #fff;
+}
+
+.modal-description {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: #444;
+}
+
+.delay-impact {
+  color: #b45309;
+  font-weight: 600;
+}
+
+/* Risk breakdown (Feature 3) */
+.risk-breakdown {
+  border: 1px solid #ddd;
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.risk-breakdown summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #1b5e20;
+}
+
+.factor-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.factor-label {
+  width: 105px;
+  font-size: 12px;
+  color: #555;
+}
+
+.factor-track {
+  flex: 1;
+  height: 8px;
+  background: #eee;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.factor-fill {
+  height: 100%;
+  border-radius: 4px;
+}
+
+.factor-val {
+  width: 44px;
+  text-align: right;
+  font-size: 11px;
+  color: #777;
+}
+
+.breakdown-context {
+  margin-top: 10px;
+  font-size: 11px;
+  color: #888;
+}
+
+/* Timeline stepper (Feature 7) */
+.timeline {
+  margin: 0 0 12px;
+  border-left: 2px solid #ddd;
+  padding-left: 14px;
+}
+
+.tl-step {
+  position: relative;
+  padding: 5px 0;
+  opacity: 0.5;
+}
+
+.tl-step.done {
+  opacity: 1;
+}
+
+.tl-dot {
+  position: absolute;
+  left: -20px;
+  top: 10px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ccc;
+  border: 2px solid #fff;
+}
+
+.tl-step.done .tl-dot {
+  background: var(--color-accent);
+}
+
+.tl-stage {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tl-time {
+  font-size: 11px;
+  color: #888;
+}
+
+.impact-note {
+  margin-top: 10px;
+  background: #e8f5e9;
+  color: #1b5e20;
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Map elements */
+.map-pin {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+
+.map-pin.selected {
+  width: 22px;
+  height: 22px;
+  border-width: 3px;
+}
+
+.ward-overlay {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+.modal {
+  max-height: 92vh;
+  overflow-y: auto;
+  width: 400px;
 }
